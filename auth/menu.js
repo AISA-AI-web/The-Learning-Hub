@@ -127,6 +127,7 @@
         { title: 'Lesson Planning Tool',               desc: 'Excellent Teaching & Learning lesson planner',                  href: 'Tools%20and%20Resources/lesson-planning-tool.html',                                icon: '\u{1F4DD}', tag: 'Tool' },
         { title: 'AI Growth Test guide',               desc: 'AI Lead & Proctor steps for the ADEK Baseline AI Growth Test',  href: 'Tools%20and%20Resources/ai-growth-test-guide.html',                                icon: '\u{1F9ED}', tag: 'Guide' },
         { title: 'Flint Master Guide',                 desc: 'Pilot: lessons, feedback and student chatbots in Flint',        href: 'Tools%20and%20Resources/flint-guide.html',                                         icon: '\u{1F525}', tag: 'Guide' },
+        { title: 'Flint Class Setup',                  desc: 'Create a class for each section and add your students',         href: 'Tools%20and%20Resources/flint-class-setup.html',                                   icon: '\u{1F525}', tag: 'Guide' },
         { title: 'My Personal Goal 2026\u201327',        desc: 'Secondary: set your one professional goal for the year',        href: 'Tools%20and%20Resources/secondary-teacher-goal.html',                              icon: '\u{1F3AF}', tag: 'Form' },
 
         /* Library */
@@ -140,6 +141,7 @@
         { title: 'Digital Lion Newsletter — May 11',   desc: 'Issue 2: Wired Wednesdays, Flows, Gemini in Workspace',         href: 'Media%20Hub/may11.html',                                                           icon: '\u{1F4F0}', tag: 'Newsletter' },
         { title: 'Digital Lion Newsletter — May 18',   desc: 'Issue 3: class visit schedule, AI integration snapshot form',   href: 'Media%20Hub/may18.html',                                                           icon: '\u{1F4F0}', tag: 'Newsletter' },
         { title: 'Digital Lion Newsletter — September 18',  desc: 'Issue 5: AI Literacy starts 21 Sept, readiness module due 20 Sept',  href: 'Media%20Hub/sep18.html',                                                           icon: '\u{1F4F0}', tag: 'Newsletter' },
+        { title: 'Digital Lion Newsletter — October 30',    desc: 'Issue 6: Flint, AISA Tools, the Activity Hub, the Data Anonymizer',      href: 'Media%20Hub/oct30.html',                                                           icon: '\u{1F4F0}', tag: 'Newsletter' },
         { title: 'Classroom AI Integration Snapshot',  desc: 'Non-evaluative classroom-visit observation form (PDF)',         href: 'Media%20Hub/Classroom%20AI%20Integration%20Snapshot.pdf',                          icon: '\u{1F4CB}', tag: 'Reference' },
 
         /* Committees */

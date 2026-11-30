@@ -5,6 +5,10 @@ Run from anywhere, after a new issue is added to Media Hub/:
 
     python3 "Media Hub/newsletter-harvester/build-past-issues.py"
 
+Name any issue that is not released yet, so it stays out:
+
+    python3 "Media Hub/newsletter-harvester/build-past-issues.py" dec1.html
+
 It reads every Media Hub/*.html that says "Issue No. N", keeps the English
 text only (the .lang-ar spans, scripts, styles and the staff-only mail-out
 bar are dropped), and writes one Markdown file per issue. The output is
@@ -98,11 +102,14 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     issues = []
     for name in sorted(os.listdir(MEDIA)):
-        if not name.endswith('.html') or name == 'media.html':
+        if not name.endswith('.html') or name == 'media.html' or name in sys.argv[1:]:
             continue
         path = os.path.join(MEDIA, name)
         body = text_of(path)
-        m = re.search(r'Issue No\.\s*(\d+)', body)
+        # The issue's own number is the one printed with its date ("Issue No. 6 ·
+        # October 30"); a held issue's gate also names the previous one
+        # ("Read Issue No. 5"), so that form is only the fallback.
+        m = re.search(r'Issue No\.\s*(\d+)\s*·', body) or re.search(r'Issue No\.\s*(\d+)', body)
         if not m:
             continue
         with open(path, encoding='utf-8') as fh:

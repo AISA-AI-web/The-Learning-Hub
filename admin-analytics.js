@@ -72,7 +72,8 @@
         { file: 'may18.html', no: 3, date: '2026-05-18' },
         { file: 'jun17.html', no: 4, date: '2026-06-17' },
         { file: 'sep18.html', no: 5, date: '2026-09-18' },
-        { file: 'oct30.html', no: 6, date: '2026-10-30' }
+        { file: 'oct30.html', no: 6, date: '2026-10-30' },
+        { file: 'dec1.html', no: 7, date: '2026-12-01' }
     ];
 
     var READINESS_STEPS = [
