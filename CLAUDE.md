@@ -2423,15 +2423,14 @@ do; the page itself keeps the Eastern digits of the newsletter series.
 `issue-template.html` carries the same `AR` block, so the next issue's
 email is bilingual too.
 
-### After Issue No. 6 is released
+### After Issue No. 6 is released (done 30 November 2026)
 
-1. Add it to `menu.js` (fallback palette) and `search-index.js`, which
-   means bumping their pins in `gate.js` and the `?v=` cascade. That was
-   left out on purpose: either file would have shown it to everyone
-   before the release.
-2. Run `build-past-issues.py`, then update the harvester's
-   `reference-pack.md` (ledger, *Shipped since*, *Open threads*). Not
-   before: the pack would describe an issue staff haven't seen.
+It was released on 30 October (its bell notification). The rest waited until
+Issue No. 7's pull request: it is in `menu.js` and `search-index.js` (with the
+Flint Class Setup guide, which was also waiting for a cascade), so
+`search-index.js?v=21`, `menu.js?v=27` and `gate.js?v=45` on all 55 pages;
+`past-issues/06-oct30.md` is generated and the reference pack's ledger,
+*Open threads* and *Shipped since* are moved on.
 3. Once it has been out a while, the gate can stay. It costs nothing,
    and the bell notification keeps it open.
 
@@ -2450,6 +2449,48 @@ email is bilingual too.
 (`github.io/The-Learning-Hub`). The Data Anonymizer, the MAP Dashboard and
 the arcade live on `github.io` too, and an absolute link is the only way
 to reach them.
+
+## Digital Lion — Issue No. 7, held for release (written 30 November 2026)
+
+`Media Hub/dec1.html`, dated Tuesday 1 December 2026, so it goes out before the
+National Day break. Built from Issue No. 6's page (the same gate, bar, email and
+`ISSUE_KEY` pattern, key `dec1`). Drafted by Brandon's Claude in Chrome from his
+mail, Drive, Brandon's Desk and the Lion's Link, then given a *New in our own
+tools* section here from the AISA-AI-web repos (the Data Anonymizer's text, Word and
+many-file re-identification; the Teacher's Toolkit; the Assessment Calendar in
+Arabic; the Hub's new look, safeguarding rename and Request or report) and a
+paragraph on the lesson games in the AI Lessons item. It is No. 7 because a
+9 November draft never went out.
+
+In it: Flint feedback survey (lead; closes Mon 7 Dec, trial ends Fri 11 Dec),
+Gemini's new models, Lightspeed coming to student devices (what families were told
+on 30 Nov), AI Lessons (students see what they still need to finish; finish by
+11 Dec; AI01 marked Compliant; the lesson games), Level 1 certificates on
+InstrucTwin, our tools, and *Worth knowing*. Left out on purpose: Tidy Up (an
+Elementary pilot), Lion Tracks (leads and SLT only), Flint pricing, vendor pitches,
+the Sustainability reminder (in No. 6).
+
+**Release works as No. 6's did**: `index.html` and `media.html` show No. 6 until a
+bell notification links to `dec1.html`, then No. 7 (`applyListing('dec1')`).
+Issue No. 5's blocks are gone from both, since No. 6 is out; No. 6 is now under
+*Previous issues* once No. 7 is out. Hub Analytics knows it (`KNOWN_ISSUES`,
+`admin-analytics.js?v=4`).
+
+**Things Brandon confirms before pressing Release** (they were CHECK comments in
+the draft): Hydrogen and Neon show on a standard teacher account, not only a paid
+plan; the Lightspeed pilot timing with IT; nothing about staff devices until SLT
+decides; happy to share AI01 with all staff; Flint's grade passback works with
+AISA's Classroom classes. The Arabic, including the tools section written here, has
+not been checked by an Arabic speaker. The page names the IT helpdesk mailbox (a
+team address, kept on purpose; the checker warns).
+
+### After Issue No. 7 is released
+
+1. Add it to `menu.js` (fallback palette) and `search-index.js`, and do the
+   cascade (left out so it does not show before release).
+2. Run `build-past-issues.py` (without `dec1.html` as an argument), then update
+   the reference pack: ledger, clear the **In No. 7** rows of *Shipped since*,
+   *Open threads* (the Flint decision, Lightspeed pilot dates, Gemini models).
 
 ## Newsletter harvester — added 13 October 2026
 

@@ -56,7 +56,7 @@
         .mh-soon p { margin-top: .25rem; }
     </style>
     <link rel="stylesheet" href="../auth/hub.css?v=1">
-    <script src="../auth/gate.js?v=44"></script>
+    <script src="../auth/gate.js?v=45"></script>
     <script src="issue-release.js?v=1"></script>
 </head>
 <body class="bg-white text-gray-800 min-h-screen flex flex-col">
@@ -84,29 +84,32 @@
                     <img src="the_digital_lion_logo.png" alt="Digital Lion newsletter logo" class="mh-logo" loading="lazy">
                     <h2>Digital Lion: T&amp;L newsletter</h2>
                     <p>Updates, teaching tips and community highlights from Teaching &amp; Learning.</p>
-                    <!-- Issue No. 6 is held back until released (issue-release.js):
+                    <!-- Issue No. 7 is held back until released (issue-release.js):
                          data-dl-show elements appear, and data-dl-hide ones go,
                          once its bell notification exists, or straight away for
                          the newsletter senders, with a Preview badge. -->
-                    <div data-dl-show="oct30" style="display:none" class="mh-issue">
-                        <p class="mh-kicker">Latest issue &middot; October 30 <span data-dl-preview="oct30" style="display:none" class="mh-badge-preview">Preview &middot; not released</span></p>
+                    <div data-dl-show="dec1" style="display:none" class="mh-issue">
+                        <p class="mh-kicker">Latest issue &middot; December 1 <span data-dl-preview="dec1" style="display:none" class="mh-badge-preview">Preview &middot; not released</span></p>
+                        <p class="mh-title">Digital Lion, Issue No. 7</p>
+                        <p class="mh-text">Your say on Flint before the trial ends, Gemini's new models, Lightspeed coming to student devices, AI Lessons before the end of term, Level 1 certificates, and what's new in our tools: the Data Anonymizer for text and Word, the Teacher's Toolkit, and the Assessment Calendar in Arabic.</p>
+                    </div>
+                    <div data-dl-hide="dec1" class="mh-issue">
+                        <p class="mh-kicker">Latest issue &middot; October 30</p>
                         <p class="mh-title">Digital Lion, Issue No. 6</p>
                         <p class="mh-text">New tools, and one place to find them — MagicSchool has ended and Flint is open to every teacher, AISA Tools, the Activity Hub, the Data Anonymizer, the MAP Dashboard, AI Lessons in home languages, the Assessment Calendar, and the PD Day material.</p>
                     </div>
-                    <div data-dl-hide="oct30" class="mh-issue">
-                        <p class="mh-kicker">Latest issue &middot; September 18</p>
-                        <p class="mh-title">Digital Lion, Issue No. 5</p>
-                        <p class="mh-text">What's happening with AI at AISA — the AI Literacy curriculum starts September 21, the teacher readiness module is due September 20, how often you'll teach it, Level 1 deadlines, and the Growth Test window.</p>
-                    </div>
-                    <a href="oct30.html" data-dl-show="oct30" style="display:none" class="lh-btn lh-btn--primary lh-btn--block">
+                    <a href="dec1.html" data-dl-show="dec1" style="display:none" class="lh-btn lh-btn--primary lh-btn--block">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>
                         Read the latest issue</a>
-                    <a href="sep18.html" data-dl-hide="oct30" class="lh-btn lh-btn--primary lh-btn--block">
+                    <a href="oct30.html" data-dl-hide="dec1" class="lh-btn lh-btn--primary lh-btn--block">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>
                         Read the latest issue</a>
                     <div class="mh-past">
                         <p class="mh-past-head">Previous issues</p>
-                        <a href="sep18.html" data-dl-show="oct30" style="display:none">
+                        <a href="oct30.html" data-dl-show="dec1" style="display:none">
+                            <span class="mh-past-title">October 30 &middot; Issue No. 6:</span> New tools, and one place to find them — Flint, AISA Tools, the Activity Hub, the Data Anonymizer, the MAP Dashboard, AI Lessons in home languages and the Assessment Calendar.
+                        </a>
+                        <a href="sep18.html">
                             <span class="mh-past-title">September 18 &middot; Issue No. 5:</span> What's happening with AI at AISA — the AI Literacy rollout, the readiness module, the AI Growth Test and Level 1.
                         </a>
                         <a href="jun17.html">
@@ -160,8 +163,8 @@
     </footer>
 
     <script>
-        // Show Issue No. 6 once it is released (issue-release.js).
-        if (window.aisaIssueRelease) window.aisaIssueRelease.applyListing('oct30');
+        // Show Issue No. 7 once it is released (issue-release.js).
+        if (window.aisaIssueRelease) window.aisaIssueRelease.applyListing('dec1');
     </script>
 
 </body>

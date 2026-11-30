@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<!--
+    The Digital Lion, Issue No. 7 (Tuesday, December 1, 2026).
+
+    Held back until released. Until someone presses Release in the bar at
+    the bottom, only the newsletter senders (bbaki@, hodai@) see this page;
+    everyone else gets the "not out yet" panel. Releasing posts the
+    announcement to every member of staff's notification bell, and that
+    notification is what makes the issue visible here, on media.html and
+    on the home page. Deleting it takes the issue back. See issue-release.js.
+
+    The repo is public, so this file is readable on GitHub whatever the
+    page shows. Nothing in it may be anything that could not be published.
+-->
+<html lang="en" dir="ltr" class="dl-pending">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AISA | Digital Lion Newsletter — December 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: { heading: ['DM Sans', 'sans-serif'] },
+                        colors: { primary: '#0b2545', secondary: '#0891b2', accent: '#f59e0b' },
+                        animation: { 'blob': 'blob 7s infinite' },
+                        keyframes: {
+                            blob: {
+                                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="../auth/tw-brand.js?v=1"></script>
+    <style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .font-heading { font-family: 'DM Sans', sans-serif; }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -10px rgba(8, 47, 73, 0.25); }
+        .hero-gradient { background: linear-gradient(135deg, #0a1929 0%, #0b3559 35%, #0e6e91 75%, #0891b2 100%); }
+        .hero-overlay {
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(34, 211, 238, 0.18) 0, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(251, 191, 36, 0.15) 0, transparent 45%);
+        }
+
+        /* --- Headline CTA: pulsing amber glow on the lead item's button --- */
+        .hub-cta { animation: hubPulse 2.4s ease-in-out infinite; }
+        @keyframes hubPulse {
+            0%, 100% { box-shadow: 0 6px 18px 0 rgba(245, 158, 11, 0.55), 0 0 0 0 rgba(245, 158, 11, 0.5); }
+            50%      { box-shadow: 0 12px 30px 0 rgba(245, 158, 11, 0.65), 0 0 0 14px rgba(245, 158, 11, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hub-cta { animation: none; }
+        }
+
+        /* --- Bilingual toggle: show only the active language --- */
+        html[lang="en"] .lang-ar { display: none !important; }
+        html[lang="ar"] .lang-en { display: none !important; }
+
+        /* Arabic typography */
+        html[lang="ar"] body,
+        html[lang="ar"] .font-heading { font-family: 'Cairo', 'DM Sans', sans-serif; }
+        html[lang="ar"] .uppercase { text-transform: none; letter-spacing: normal; }
+        html[lang="ar"] .tracking-widest,
+        html[lang="ar"] .tracking-wider { letter-spacing: normal; }
+
+        /* RTL flow: flip directional margins and arrow icons */
+        html[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+        html[dir="rtl"] .mr-1\.5 { margin-right: 0; margin-left: 0.375rem; }
+        html[dir="rtl"] .mr-2 { margin-right: 0; margin-left: 0.5rem; }
+        html[dir="rtl"] .mr-3 { margin-right: 0; margin-left: 0.75rem; }
+        html[dir="rtl"] .ml-2 { margin-left: 0; margin-right: 0.5rem; }
+        html[dir="rtl"] .text-left { text-align: right; }
+
+        /* Latin runs inside Arabic sentences keep their own direction */
+        .ltr { direction: ltr; unicode-bidi: isolate; }
+
+        /* --- Release gate (issue-release.js) ---
+           Until the page knows whether the issue is out, and for good if
+           it isn't and the viewer is not a sender, the issue stays hidden
+           and #dl-gate says why. The class is on <html> in the markup, so
+           nothing flashes before the answer. */
+        html.dl-pending [data-dl-content],
+        html.dl-closed  [data-dl-content] { display: none !important; }
+        #dl-gate { display: none; }
+        html.dl-pending #dl-gate,
+        html.dl-closed  #dl-gate { display: block; }
+        #dl-gate [data-state] { display: none; }
+        #dl-gate[data-show="checking"] [data-state="checking"],
+        #dl-gate[data-show="notyet"]   [data-state="notyet"],
+        #dl-gate[data-show="error"]    [data-state="error"] { display: block; }
+        .dl-spinner { display: inline-block; width: 1.1rem; height: 1.1rem; border-radius: 999px;
+                      border: 3px solid rgba(207, 250, 254, .35); border-top-color: #fbbf24;
+                      animation: dlSpin .8s linear infinite; vertical-align: -3px; }
+        @keyframes dlSpin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .dl-spinner { animation: none; } }
+
+        /* Shown to the senders only, while the issue is not out yet. */
+        #dl-preview { background: #fef3c7; color: #78350f; border-bottom: 2px solid #f59e0b;
+                      font-size: .85rem; padding: .6rem 1rem; text-align: center; }
+
+        /* Newsletter tools bar. Deliberately off-palette (AISA purple, not
+           the Digital Lion navy) so it never reads as content. */
+        #nl-send { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+                   background: #21076C; color: #fff; padding: .85rem 1rem;
+                   box-shadow: 0 -8px 24px -12px rgba(0,0,0,.6); }
+        #nl-send .nl-inner { max-width: 60rem; margin: 0 auto; display: flex;
+                             flex-wrap: wrap; align-items: center; gap: .6rem .9rem; }
+        #nl-send .nl-kicker { font-size: .62rem; font-weight: 800; letter-spacing: .09em;
+                              text-transform: uppercase; color: #D8B664; }
+        #nl-send button { font: inherit; font-weight: 700; font-size: .8rem; cursor: pointer;
+                          border-radius: 999px; padding: .5rem 1.1rem; border: 2px solid #D8B664; }
+        #nl-send .nl-go   { background: #D8B664; color: #21076C; }
+        #nl-send .nl-test { background: transparent; color: #D8B664; }
+        #nl-send .nl-release { background: #f59e0b; border-color: #f59e0b; color: #1e1b4b; }
+        #nl-send .nl-undo { background: transparent; color: #E9E4F7; border-color: rgba(233,228,247,.45); }
+        #nl-send button[disabled] { opacity: .55; cursor: not-allowed; }
+        #nl-send .nl-msg { font-size: .78rem; color: #E9E4F7; flex-basis: 100%; margin: 0; }
+        #nl-state { font-size: .82rem; }
+
+        /* At-a-glance table */
+        .dates-table th, .dates-table td { padding: 0.7rem 0.9rem; vertical-align: top; }
+        .dates-table tbody tr + tr { border-top: 1px solid rgba(207, 250, 254, 0.16); }
+        .dates-table a { color: #fde68a; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    </style>
+    <link rel="stylesheet" href="../auth/hub.css?v=1">
+    <script src="../auth/gate.js?v=45"></script>
+    <script src="issue-release.js?v=1"></script>
+</head>
+<body class="bg-slate-50 text-gray-800 min-h-screen flex flex-col">
+
+    <!-- Release gate: what everyone but the senders sees until the issue is out -->
+    <section id="dl-gate" data-show="checking" class="hero-gradient text-white relative overflow-hidden flex-grow" aria-live="polite">
+        <div class="absolute inset-0 hero-overlay pointer-events-none"></div>
+        <div class="container mx-auto px-6 py-16 md:py-24 relative z-10 max-w-2xl text-center">
+            <img src="the_digital_lion_logo.png" alt="Digital Lion — AISA's Teaching &amp; Learning newsletter" class="w-full max-w-md mx-auto rounded-2xl shadow-2xl border border-white/20 mb-10">
+
+            <div data-state="checking">
+                <p class="text-lg text-cyan-50">
+                    <span class="dl-spinner" aria-hidden="true"></span>
+                    <span class="lang-en">Checking whether this issue is out…</span>
+                    <span class="lang-ar">جارٍ التحقّق من صدور هذا العدد…</span>
+                </p>
+            </div>
+
+            <div data-state="notyet">
+                <h2 class="text-3xl md:text-4xl font-heading font-extrabold mb-4">
+                    <span class="lang-en">This issue isn't out yet</span>
+                    <span class="lang-ar">لم يصدر هذا العدد بعد</span>
+                </h2>
+                <p class="text-lg text-cyan-50 mb-8">
+                    <span class="lang-en">It will appear here, and in your notifications, as soon as it's released. Until then, the latest issue is No. 6.</span>
+                    <span class="lang-ar">سيظهر هنا وفي إشعاراتكم فور صدوره. وحتى ذلك الحين، آخر عدد صادر هو العدد السادس.</span>
+                </p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <a href="oct30.html" class="inline-flex items-center justify-center bg-gradient-to-r from-amber-500 to-orange-500 text-white px-7 py-3 rounded-full font-bold hover:from-amber-600 hover:to-orange-600 transition-transform hover:scale-105">
+                        <span class="mr-2">📰</span>
+                        <span class="lang-en">Read Issue No. 6</span>
+                        <span class="lang-ar">اقرأوا العدد السادس</span>
+                    </a>
+                    <a href="media.html" class="inline-flex items-center justify-center bg-white/15 border border-white/30 text-white px-7 py-3 rounded-full font-bold hover:bg-white/25">
+                        <span class="lang-en">All issues</span>
+                        <span class="lang-ar">كل الأعداد</span>
+                    </a>
+                </div>
+            </div>
+
+            <div data-state="error">
+                <h2 class="text-3xl md:text-4xl font-heading font-extrabold mb-4">
+                    <span class="lang-en">We couldn't check whether this issue is out</span>
+                    <span class="lang-ar">تعذّر التحقّق من صدور هذا العدد</span>
+                </h2>
+                <p class="text-lg text-cyan-50 mb-8">
+                    <span class="lang-en">Check your connection and try again. If it keeps happening, email me.</span>
+                    <span class="lang-ar">تحقّقوا من اتصالكم وحاولوا مجددًا. إن تكرّر ذلك، راسلوني.</span>
+                </p>
+                <button type="button" id="dl-retry" class="inline-flex items-center justify-center bg-gradient-to-r from-amber-500 to-orange-500 text-white px-7 py-3 rounded-full font-bold hover:from-amber-600 hover:to-orange-600">
+                    <span class="lang-en">Try again</span>
+                    <span class="lang-ar">حاولوا مجددًا</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Senders only, while the issue is not out yet -->
+    <div id="dl-preview" style="display:none" data-dl-content>
+        <strong>Preview, not released.</strong> Only the newsletter senders can see this issue.
+        Staff will see it when you press <strong>Release</strong> in the bar at the bottom.
+    </div>
+
+    <!-- Hero -->
+    <section class="hero-gradient text-white relative overflow-hidden" data-dl-content>
+        <div class="absolute inset-0 hero-overlay pointer-events-none"></div>
+        <div class="absolute -top-20 -left-20 w-72 h-72 bg-cyan-400/25 rounded-full blur-3xl animate-blob"></div>
+        <div class="absolute -bottom-24 -right-16 w-80 h-80 bg-amber-300/25 rounded-full blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+        <div class="container mx-auto px-6 py-12 md:py-16 relative z-10 max-w-4xl">
+
+            <figure class="mb-8 flex justify-center">
+                <img src="the_digital_lion_logo.png" alt="Digital Lion — AISA's Teaching &amp; Learning newsletter" class="w-full max-w-2xl rounded-2xl shadow-2xl border border-white/20">
+            </figure>
+            <p class="text-xs font-bold uppercase tracking-widest text-amber-300 text-center mb-4">
+                <span class="lang-en">Issue No. 7 &middot; December 1</span>
+                <span class="lang-ar">العدد السابع · ١ ديسمبر</span>
+            </p>
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold leading-tight mb-5 drop-shadow-lg text-center">
+                <span class="lang-en">Your say on Flint, Gemini's new models, and Lightspeed on the way</span>
+                <span class="lang-ar">رأيكم في Flint، ونماذج Gemini الجديدة، وLightspeed في الطريق</span>
+            </h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto text-cyan-50 drop-shadow text-center">
+                <span class="lang-en">It's been a month since the last issue. The Flint trial is ending and I need your view, Gemini has new models, and Lightspeed is coming to student devices. Here's what changed, what's coming, and what — if anything — you need to do.</span>
+                <span class="lang-ar">مرّ شهر على العدد الماضي. تقترب تجربة Flint من نهايتها وأحتاج إلى رأيكم، ولدى Gemini نماذج جديدة، وLightspeed قادم إلى أجهزة الطلاب. إليكم ما تغيّر، وما هو قادم، وما المطلوب منكم — إن وُجد.</span>
+            </p>
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm">
+                <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/20 rounded-full px-3 py-1 font-semibold">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span class="lang-en">December 1</span>
+                    <span class="lang-ar">١ ديسمبر</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/20 rounded-full px-3 py-1 font-semibold">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-5.13a4 4 0 11-8 0 4 4 0 018 0zm6 3a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span class="lang-en">For All Staff</span>
+                    <span class="lang-ar">لجميع الموظفين</span>
+                </span>
+            </div>
+            <p class="mt-5 text-center text-sm text-cyan-100/90">
+                <span class="lang-en">Every item below says who it's for. Skip anything that isn't yours.</span>
+                <span class="lang-ar">يوضّح كل بند أدناه الفئة المعنيّة به. تجاوزوا ما لا يخصّكم.</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <main class="flex-grow" data-dl-content>
+        <div class="container mx-auto px-6 py-14 max-w-4xl">
+
+            <!-- At a glance -->
+            <section class="bg-blue-950 text-cyan-50 rounded-2xl shadow-lg border-t-8 border-amber-400 p-6 md:p-8 mb-10">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-amber-300 mb-1">
+                    <span class="lang-en">Read this bit if you read nothing else</span>
+                    <span class="lang-ar">إن لم تقرأوا شيئًا سوى هذا</span>
+                </p>
+                <h3 class="text-2xl md:text-3xl font-heading font-extrabold mb-5">
+                    <span class="lang-en">At a glance</span>
+                    <span class="lang-ar">باختصار</span>
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="dates-table w-full text-sm text-left">
+                        <thead>
+                            <tr class="text-[11px] uppercase tracking-widest text-amber-300 border-b border-cyan-200/20">
+                                <th scope="col"><span class="lang-en">What to do</span><span class="lang-ar">المطلوب</span></th>
+                                <th scope="col"><span class="lang-en">Who it's for</span><span class="lang-ar">الفئة المعنيّة</span></th>
+                                <th scope="col"><span class="lang-en">When</span><span class="lang-ar">متى</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lang-en">Fill in the <a href="https://docs.google.com/forms/d/e/1FAIpQLScaHq6ZbpPFFf-RlwxDL3QFdKzY4ZkOrgFO2bxnM4NSBDNcWQ/viewform" target="_blank" rel="noopener" data-track="digital-lion:dec1:glance-flint-survey">Flint feedback survey ↗</a>. It takes about 3 minutes.</span><span class="lang-ar">املأوا <a href="https://docs.google.com/forms/d/e/1FAIpQLScaHq6ZbpPFFf-RlwxDL3QFdKzY4ZkOrgFO2bxnM4NSBDNcWQ/viewform" target="_blank" rel="noopener" data-track="digital-lion:dec1:glance-flint-survey">استبيان Flint ↗</a>. يستغرق نحو ٣ دقائق.</span></td>
+                                <td class="text-cyan-100/85"><span class="lang-en">All teachers, even if you didn't use Flint</span><span class="lang-ar">جميع المعلّمين، حتى من لم يستخدم Flint</span></td>
+                                <td class="whitespace-nowrap"><span class="lang-en">By Monday, December 7</span><span class="lang-ar">قبل الاثنين ٧ ديسمبر</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lang-en">Download your <strong>ADEK Level 1 certificate</strong> from InstrucTwin.</span><span class="lang-ar">نزّلوا <strong>شهادة المستوى الأول من ADEK</strong> من منصة InstrucTwin.</span></td>
+                                <td class="text-cyan-100/85"><span class="lang-en">Teachers who did Level 1</span><span class="lang-ar">المعلّمون الذين أنهوا المستوى الأول</span></td>
+                                <td class="whitespace-nowrap"><span class="lang-en">Now</span><span class="lang-ar">الآن</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lang-en">Finish this term's <strong>AI Lessons</strong> with every class.</span><span class="lang-ar">أكملوا <strong>دروس الذكاء الاصطناعي</strong> لهذا الفصل مع كل صفوفكم.</span></td>
+                                <td class="text-cyan-100/85"><span class="lang-en">Everyone who teaches AI Lessons</span><span class="lang-ar">كل من يدرّس دروس الذكاء الاصطناعي</span></td>
+                                <td class="whitespace-nowrap"><span class="lang-en">By Friday, December 11</span><span class="lang-ar">قبل الجمعة ١١ ديسمبر</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lang-en">Know what families have been told about <strong>Lightspeed</strong>, so you can answer questions.</span><span class="lang-ar">اطّلعوا على ما أُبلغت به الأسر عن <strong>Lightspeed</strong> لتتمكّنوا من الإجابة عن أسئلتهم.</span></td>
+                                <td class="text-cyan-100/85"><span class="lang-en">All staff</span><span class="lang-ar">جميع الموظفين</span></td>
+                                <td class="whitespace-nowrap"><span class="lang-en">Before January</span><span class="lang-ar">قبل يناير</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- LEAD: Flint feedback -->
+            <section id="flint" class="bg-gradient-to-br from-amber-50 via-white to-cyan-50 rounded-2xl shadow-lg border-t-8 border-amber-500 card-hover p-7 md:p-9 mb-8">
+                <div class="flex flex-col md:flex-row md:items-start md:gap-6">
+                    <div class="mb-4 md:mb-0 md:shrink-0">
+                        <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-amber-200 via-amber-100 to-cyan-100 flex items-center justify-center">
+                            <span class="text-3xl">🗳️</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-amber-700 mb-1">
+                            <span class="lang-en">For: All teachers &middot; Do this first &middot; By Monday, December 7</span>
+                            <span class="lang-ar">لِمَن: جميع المعلّمين · ابدأوا بهذا · قبل الاثنين ٧ ديسمبر</span>
+                        </p>
+                        <h3 class="text-2xl md:text-3xl font-heading font-bold text-blue-950 mb-3">
+                            <span class="lang-en">Flint: three minutes to decide whether we keep it</span>
+                            <span class="lang-ar">Flint: ثلاث دقائق تحدّد ما إذا كنا سنحتفظ بها</span>
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            <span class="lang-en">The Flint trial ends with the term on <strong>Friday, December 11</strong>. Use has grown a lot over the past few weeks, and now I need to hear from you before we decide whether to keep Flint next year. Your answers go straight into that decision.</span>
+                            <span class="lang-ar">تنتهي تجربة Flint مع نهاية الفصل يوم <strong>الجمعة ١١ ديسمبر</strong>. ازداد استخدامها كثيرًا في الأسابيع الماضية، وأحتاج الآن إلى سماع رأيكم قبل أن نقرّر ما إذا كنا سنحتفظ بها العام القادم. إجاباتكم تدخل مباشرة في هذا القرار.</span>
+                        </p>
+                        <p class="text-gray-700 leading-relaxed mb-5">
+                            <span class="lang-en">The survey takes about <strong>3 minutes</strong> and collects <strong>no names or emails</strong>. It closes on <strong>Monday, December 7</strong>. Please fill it in even if you never opened Flint: "not at all" is a useful answer too.</span>
+                            <span class="lang-ar">يستغرق الاستبيان نحو <strong>٣ دقائق</strong> و<strong>لا يجمع أي أسماء أو عناوين بريد إلكتروني</strong>، ويُغلق يوم <strong>الاثنين ٧ ديسمبر</strong>. يُرجى تعبئته حتى إن لم تفتحوا Flint أبدًا، فالإجابة "لم أستخدمها" مفيدة أيضًا.</span>
+                        </p>
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-3 mb-6">
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScaHq6ZbpPFFf-RlwxDL3QFdKzY4ZkOrgFO2bxnM4NSBDNcWQ/viewform" target="_blank" rel="noopener" data-track="digital-lion:dec1:flint-survey" class="hub-cta inline-flex items-center justify-center bg-gradient-to-r from-amber-500 to-orange-500 text-white px-7 py-3 rounded-full font-bold hover:from-amber-600 hover:to-orange-600 transition-transform hover:scale-105">
+                                <span class="mr-2">🗳️</span>
+                                <span class="lang-en">Give your feedback on Flint</span>
+                                <span class="lang-ar">شاركوا رأيكم في Flint</span>
+                            </a>
+                            <a href="../Tools%20and%20Resources/flint-guide.html" data-track="digital-lion:dec1:flint-guide" class="inline-flex items-center text-sm font-bold text-cyan-800 hover:text-cyan-900">
+                                <span class="mr-2">🧭</span>
+                                <span class="lang-en">Flint Master Guide</span>
+                                <span class="lang-ar">دليل Flint الشامل</span>
+                            </a>
+                        </div>
+                        <h4 class="font-heading font-bold text-blue-950 mb-2">
+                            <span class="lang-en">What the survey asks</span>
+                            <span class="lang-ar">ماذا يسأل الاستبيان</span>
+                        </h4>
+                        <ul class="space-y-2 text-gray-700 leading-relaxed mb-6 list-disc ps-5 marker:text-amber-600">
+                            <li>
+                                <span class="lang-en">How often you used Flint, and what for.</span>
+                                <span class="lang-ar">كم مرة استخدمتم Flint، ولأي غرض.</span>
+                            </li>
+                            <li>
+                                <span class="lang-en">Roughly how much time it saves you in a week.</span>
+                                <span class="lang-ar">كم من الوقت توفّره لكم تقريبًا في الأسبوع.</span>
+                            </li>
+                            <li>
+                                <span class="lang-en">How it compares with MagicSchool, if you used that.</span>
+                                <span class="lang-ar">كيف تقارن بـ MagicSchool، إن كنتم قد استخدمتموها.</span>
+                            </li>
+                            <li>
+                                <span class="lang-en">Whether AISA should keep it, and what has been hard. If our Google tools are enough for you, say so.</span>
+                                <span class="lang-ar">هل ينبغي أن تحتفظ بها AISA، وما الذي كان صعبًا. وإن كانت أدوات Google التي لدينا تكفيكم، فأخبرونا بذلك.</span>
+                            </li>
+                        </ul>
+                        <div class="bg-cyan-50 border-s-4 border-cyan-500 rounded-xl p-5 mb-4">
+                            <h4 class="font-heading font-bold text-blue-950 mb-2">
+                                <span class="lang-en">New in Flint this month</span>
+                                <span class="lang-ar">الجديد في Flint هذا الشهر</span>
+                            </h4>
+                            <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                                <span class="lang-en">Flint's November update adds a few things worth trying before the trial ends:</span>
+                                <span class="lang-ar">يضيف تحديث Flint لشهر نوفمبر بعض الميزات التي تستحق التجربة قبل انتهاء الفترة التجريبية:</span>
+                            </p>
+                            <ul class="space-y-1.5 text-sm text-gray-700 leading-relaxed list-disc ps-5 marker:text-cyan-600">
+                                <li>
+                                    <span class="lang-en"><strong>A class overview page</strong> with upcoming deadlines, pinned resources and announcements you can schedule.</span>
+                                    <span class="lang-ar"><strong>صفحة نظرة عامة لكل صف</strong> تعرض المواعيد القادمة والموارد المثبّتة والإعلانات التي يمكنكم جدولتها.</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en"><strong>Modules</strong>, so you can arrange activities by unit or week. Students only see what you publish.</span>
+                                    <span class="lang-ar"><strong>الوحدات</strong>، لترتيب الأنشطة حسب الوحدة الدراسية أو الأسبوع. ولا يرى الطلاب إلا ما تنشرونه.</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en"><strong>A faster gradebook.</strong> Type grades straight into cells and mark work as Missing, Late or Excused.</span>
+                                    <span class="lang-ar"><strong>سجل درجات أسرع.</strong> أدخلوا الدرجات مباشرة في الخانات، وحدّدوا الأعمال بأنها ناقصة أو متأخرة أو معفاة.</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en"><strong>Grades to Google Classroom.</strong> Flint can now send grades to your Classroom gradebook.</span>
+                                    <span class="lang-ar"><strong>نقل الدرجات إلى Google Classroom.</strong> أصبح بإمكان Flint إرسال الدرجات إلى سجل الدرجات في Classroom.</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en"><strong>Class codes.</strong> Students can join your class with a six-character code.</span>
+                                    <span class="lang-ar"><strong>رموز الصفوف.</strong> يمكن للطلاب الانضمام إلى صفّكم برمز من ستة أحرف.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-amber-50 border-s-4 border-amber-500 rounded-xl p-4">
+                            <p class="text-sm text-gray-800 leading-relaxed">
+                                <span class="lang-en"><strong>Want to try it with a class first?</strong> The <a href="../Tools%20and%20Resources/flint-class-setup.html" data-track="digital-lion:dec1:flint-class-setup" class="font-semibold text-cyan-800 underline">Flint Class Setup guide</a> shows you how to add your students in about five minutes. Check <a href="../Tools%20and%20Resources/flint-guide.html#safe" data-track="digital-lion:dec1:flint-safe" class="font-semibold text-cyan-800 underline">what student information may go into Flint</a> before you start.</span>
+                                <span class="lang-ar"><strong>تريدون تجربتها مع صفّ أولًا؟</strong> يشرح لكم <a href="../Tools%20and%20Resources/flint-class-setup.html" data-track="digital-lion:dec1:flint-class-setup" class="font-semibold text-cyan-800 underline">دليل إعداد صفوف Flint</a> كيف تضيفون طلابكم في نحو خمس دقائق. وراجعوا <a href="../Tools%20and%20Resources/flint-guide.html#safe" data-track="digital-lion:dec1:flint-safe" class="font-semibold text-cyan-800 underline">المعلومات الطلابية المسموح بإدخالها في Flint</a> قبل أن تبدأوا.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gemini 4 models -->
+            <section id="gemini" class="bg-white rounded-2xl shadow-lg border-t-8 border-cyan-600 card-hover p-7 md:p-9 mb-8">
+                <div class="flex flex-col md:flex-row md:items-start md:gap-6">
+                    <div class="mb-4 md:mb-0 md:shrink-0">
+                        <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-cyan-100 to-blue-100 flex items-center justify-center">
+                            <span class="text-3xl">✨</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-cyan-700 mb-1">
+                            <span class="lang-en">For: Everyone who uses Gemini</span>
+                            <span class="lang-ar">لِمَن: كل من يستخدم Gemini</span>
+                        </p>
+                        <h3 class="text-2xl md:text-3xl font-heading font-bold text-blue-950 mb-3">
+                            <span class="lang-en">Gemini's new models: which one to pick</span>
+                            <span class="lang-ar">نماذج Gemini الجديدة: أيّها تختارون</span>
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed mb-5">
+                            <span class="lang-en">In November Google added new <strong>Gemini 4</strong> models to the Gemini app. Click the model name in the prompt box to switch. Each one has a plain label, so you don't need to remember the names.</span>
+                            <span class="lang-ar">أضافت Google في نوفمبر نماذج <strong><span class="ltr">Gemini 4</span></strong> جديدة إلى تطبيق Gemini. انقروا على اسم النموذج في مربع الكتابة للتبديل بينها. لكل نموذج وصف بسيط، فلا حاجة لحفظ الأسماء.</span>
+                        </p>
+                        <div class="grid sm:grid-cols-2 gap-3 mb-5">
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                                <span class="block font-heading font-bold text-blue-950 mb-1"><span class="mr-1.5">⚡</span><span class="lang-en">"Everyday help": 4 Hydrogen</span><span class="lang-ar">"مساعدة يومية": <span class="ltr">4 Hydrogen</span></span></span>
+                                <span class="block text-sm text-gray-700 leading-relaxed"><span class="lang-en">Fast. Use it for quick jobs: drafting an email or a parent message, summarising a document, writing exit tickets or quiz questions, brainstorming.</span><span class="lang-ar">سريع. استخدموه للمهام السريعة: كتابة بريد إلكتروني أو رسالة لولي أمر، وتلخيص مستند، وكتابة بطاقات الخروج أو أسئلة الاختبارات القصيرة، وتوليد الأفكار.</span></span>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                                <span class="block font-heading font-bold text-blue-950 mb-1"><span class="mr-1.5">🧠</span><span class="lang-en">"Deeper analysis": 4 Neon</span><span class="lang-ar">"تحليل أعمق": <span class="ltr">4 Neon</span></span></span>
+                                <span class="block text-sm text-gray-700 leading-relaxed"><span class="lang-en">Thinks more carefully before it answers. Use it to plan a unit, look at assessment data, give detailed feedback on a long document or build an interactive activity.</span><span class="lang-ar">يفكّر بعناية أكبر قبل أن يجيب. استخدموه لتخطيط وحدة دراسية، أو قراءة بيانات التقييم، أو تقديم تغذية راجعة مفصّلة على مستند طويل، أو بناء نشاط تفاعلي.</span></span>
+                            </div>
+                        </div>
+                        <div class="bg-amber-50 border-s-4 border-amber-500 rounded-xl p-4 mb-5">
+                            <p class="text-sm text-gray-800 leading-relaxed">
+                                <span class="lang-en"><strong>Rule of thumb:</strong> start with Hydrogen. Switch to Neon when the answer needs more depth. If you'd rather not choose, leave it on <strong>Auto</strong>.</span>
+                                <span class="lang-ar"><strong>قاعدة بسيطة:</strong> ابدأوا بـ Hydrogen، وانتقلوا إلى Neon عندما تحتاج الإجابة إلى عمق أكبر. وإن لم ترغبوا في الاختيار، فاتركوه على <strong>Auto</strong> (تلقائي).</span>
+                            </p>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed mb-5">
+                            <span class="lang-en"><strong>The usual caution still applies.</strong> Gemini can make mistakes, so check what it gives you before it reaches students. Before you give it a spreadsheet with student names, run it through the <a href="https://aisa-ai-web.github.io/data-anonymizer/" target="_blank" rel="noopener" data-track="digital-lion:dec1:anonymizer" class="font-semibold text-cyan-800 underline">Data Anonymizer ↗</a>.</span>
+                            <span class="lang-ar"><strong>الحذر المعتاد ما زال مطلوبًا.</strong> قد يخطئ Gemini، فراجعوا ما يقدّمه قبل أن يصل إلى الطلاب. وقبل أن تعطوه جدول بيانات فيه أسماء طلاب، مرّروه عبر <a href="https://aisa-ai-web.github.io/data-anonymizer/" target="_blank" rel="noopener" data-track="digital-lion:dec1:anonymizer" class="font-semibold text-cyan-800 underline">أداة إخفاء الهوية ↗</a>.</span>
+                        </p>
+                        <a href="https://gemini.google.com/" target="_blank" rel="noopener" data-track="digital-lion:dec1:gemini" class="inline-flex items-center justify-center bg-gradient-to-r from-blue-900 to-cyan-700 text-white px-6 py-2.5 rounded-full font-bold hover:from-blue-950 hover:to-cyan-800 transition-transform hover:scale-105">
+                            <span class="mr-2">✨</span>
+                            <span class="lang-en">Try them in Gemini ↗</span>
+                            <span class="lang-ar">جرّبوها في Gemini ↗</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lightspeed -->
+            <section id="lightspeed" class="bg-white rounded-2xl shadow-lg border-t-8 border-blue-900 card-hover p-7 md:p-9 mb-8">
+                <div class="flex flex-col md:flex-row md:items-start md:gap-6">
+                    <div class="mb-4 md:mb-0 md:shrink-0">
+                        <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-blue-100 to-cyan-100 flex items-center justify-center">
+                            <span class="text-3xl">🛡️</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-blue-800 mb-1">
+                            <span class="lang-en">For: All staff &middot; Coming soon</span>
+                            <span class="lang-ar">لِمَن: جميع الموظفين · قريبًا</span>
+                        </p>
+                        <h3 class="text-2xl md:text-3xl font-heading font-bold text-blue-950 mb-3">
+                            <span class="lang-en">Lightspeed is coming to student devices</span>
+                            <span class="lang-ar">Lightspeed قادم إلى أجهزة الطلاب</span>
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            <span class="lang-en">This year every student device at AISA is being enrolled in <strong>Lightspeed</strong>, a device management and web filtering service used by schools around the world. ADEK's School Digital Policy asks every school to filter and monitor student internet use. AISA requires enrollment so we can meet that duty on every device that uses the school network.</span>
+                            <span class="lang-ar">يجري هذا العام تسجيل كل أجهزة الطلاب في AISA في <strong>Lightspeed</strong>، وهي خدمة لإدارة الأجهزة وتصفية الإنترنت تستخدمها مدارس في أنحاء العالم. تطلب سياسة المدارس الرقمية الصادرة عن دائرة التعليم والمعرفة (ADEK) من كل مدرسة تصفية استخدام الطلاب للإنترنت ومراقبته. وتشترط AISA تسجيل الأجهزة حتى نتمكّن من أداء هذا الواجب على كل جهاز يستخدم شبكة المدرسة.</span>
+                        </p>
+                        <p class="text-gray-700 leading-relaxed mb-5">
+                            <span class="lang-en">For your lessons, that means fewer harmful or distracting sites during the day, and for the school, a clearer picture of which apps actually help students learn. Families heard about it at the Director's Coffee on Monday, November 30, so you may get questions. Here is what they have been told.</span>
+                            <span class="lang-ar">بالنسبة إلى دروسكم، يعني ذلك مواقع ضارة أو مشتّتة أقل خلال اليوم، وبالنسبة إلى المدرسة، صورة أوضح عن التطبيقات التي تساعد الطلاب فعلًا على التعلّم. وقد استمعت الأسر إلى شرح عنه في لقاء القهوة مع المدير يوم الاثنين ٣٠ نوفمبر، لذا قد تصلكم أسئلة. وإليكم ما أُبلغت به الأسر.</span>
+                        </p>
+                        <ul class="space-y-2 text-gray-700 leading-relaxed mb-5 list-disc ps-5 marker:text-blue-800">
+                            <li>
+                                <span class="lang-en"><strong>A clear monitoring window:</strong> filtering and monitoring run from <strong>7:00 AM to 4:00 PM</strong> on regularly scheduled school days, wherever the device is. Nothing is monitored outside that window, at weekends or in the holidays.</span>
+                                <span class="lang-ar"><strong>فترة مراقبة واضحة:</strong> تعمل التصفية والمراقبة من <strong>٧:٠٠ صباحًا حتى ٤:٠٠ مساءً</strong> في أيام الدراسة المعتادة، أينما كان الجهاز. ولا يُراقَب أي شيء خارج هذه الفترة، ولا في عطلات نهاية الأسبوع أو الإجازات.</span>
+                            </li>
+                            <li>
+                                <span class="lang-en"><strong>A weekly report for parents</strong> on their child's device use during that window.</span>
+                                <span class="lang-ar"><strong>تقرير أسبوعي لأولياء الأمور</strong> عن استخدام أبنائهم للجهاز خلال تلك الفترة.</span>
+                            </li>
+                            <li>
+                                <span class="lang-en"><strong>What AISA will not do:</strong> remotely erase a device, keep passcodes, or look at personal photos, messages or personal app content.</span>
+                                <span class="lang-ar"><strong>ما لن تفعله AISA:</strong> مسح الجهاز عن بُعد، أو الاحتفاظ برموز المرور، أو الاطلاع على الصور أو الرسائل أو محتوى التطبيقات الشخصية.</span>
+                            </li>
+                            <li>
+                                <span class="lang-en"><strong>How enrollment works:</strong> IT resets each device and enrolls it at school. Families back up the device and sign out of iCloud first.</span>
+                                <span class="lang-ar"><strong>كيف يتم التسجيل:</strong> يعيد فريق تقنية المعلومات ضبط كل جهاز ويسجّله في المدرسة. وتقوم الأسر قبل ذلك بنسخ بيانات الجهاز احتياطيًا وتسجيل الخروج من iCloud.</span>
+                            </li>
+                            <li>
+                                <span class="lang-en"><strong>Devices that aren't enrolled</strong> will not connect to the AISA network or to school systems.</span>
+                                <span class="lang-ar"><strong>الأجهزة غير المسجّلة</strong> لن تتصل بشبكة AISA أو بأنظمة المدرسة.</span>
+                            </li>
+                        </ul>
+                        <div class="bg-cyan-50 border-s-4 border-cyan-500 rounded-xl p-5 mb-4">
+                            <h4 class="font-heading font-bold text-blue-950 mb-2">
+                                <span class="lang-en">When</span>
+                                <span class="lang-ar">متى</span>
+                            </h4>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                <span class="lang-en">A pilot with <strong>Grade 5 and Grade 9</strong> comes first. The remaining grades follow in <strong>January</strong>, after the winter break. IT will give each grade its own date, and I'll share the pilot dates as soon as they are set.</span>
+                                <span class="lang-ar">تبدأ أولًا تجربة مع <strong>الصف الخامس والصف التاسع</strong>، ثم تتبعها بقية الصفوف في <strong>يناير</strong> بعد العطلة الشتوية. سيحدّد فريق تقنية المعلومات موعدًا لكل صف، وسأشارككم مواعيد التجربة فور تحديدها.</span>
+                            </p>
+                        </div>
+                        <div class="bg-amber-50 border-s-4 border-amber-500 rounded-xl p-4">
+                            <p class="text-sm text-gray-800 leading-relaxed">
+                                <span class="lang-en"><strong>If a parent or student asks you something you can't answer,</strong> send technical and enrollment questions to <strong>AISA IT</strong> (<a href="mailto:ithelpdesk@aisa.sch.ae" class="font-semibold text-cyan-800 underline ltr">ithelpdesk@aisa.sch.ae</a>) and policy questions to the <strong>Director's office</strong>. Please don't guess at dates.</span>
+                                <span class="lang-ar"><strong>إن سألكم وليّ أمر أو طالب عن أمر لا تعرفون إجابته،</strong> فوجّهوا الأسئلة التقنية وأسئلة التسجيل إلى <strong>قسم تقنية المعلومات في AISA</strong> (<a href="mailto:ithelpdesk@aisa.sch.ae" class="font-semibold text-cyan-800 underline ltr">ithelpdesk@aisa.sch.ae</a>)، وأسئلة السياسات إلى <strong>مكتب المدير</strong>. ويُرجى عدم التكهّن بالمواعيد.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Lessons -->
+            <section id="ai-lessons" class="bg-white rounded-2xl shadow-lg border-t-8 border-amber-500 card-hover p-7 md:p-9 mb-8">
+                <div class="flex flex-col md:flex-row md:items-start md:gap-6">
+                    <div class="mb-4 md:mb-0 md:shrink-0">
+                        <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-amber-100 to-cyan-100 flex items-center justify-center">
+                            <span class="text-3xl">📘</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-amber-700 mb-1">
+                            <span class="lang-en">For: Everyone who teaches an AI Lessons class, including cover lessons</span>
+                            <span class="lang-ar">لِمَن: كل من يدرّس حصة دروس الذكاء الاصطناعي، بما في ذلك حصص الاحتياط</span>
+                        </p>
+                        <h3 class="text-2xl md:text-3xl font-heading font-bold text-blue-950 mb-3">
+                            <span class="lang-en">AI Lessons: students now see what they still need to finish</span>
+                            <span class="lang-ar">دروس الذكاء الاصطناعي: يرى الطلاب الآن ما عليهم إكماله</span>
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            <span class="lang-en">When students open the AI Lessons app, a pop-up now lists the lessons they haven't started or finished. Keep using the routine from my email of Tuesday, November 3: if a student finishes today's lesson early, they open their dashboard and catch up on earlier lessons. On your own dashboard, the <strong>Lessons so far</strong> column shows who is behind.</span>
+                            <span class="lang-ar">عندما يفتح الطلاب تطبيق دروس الذكاء الاصطناعي، تظهر لهم الآن نافذة تعرض الدروس التي لم يبدؤوها أو لم يكملوها. استمروا في تطبيق الإجراء الوارد في رسالتي بتاريخ الثلاثاء ٣ نوفمبر: إذا أنهى الطالب درس اليوم مبكرًا، يفتح لوحة التحكم الخاصة به ويُكمل الدروس السابقة. وفي لوحة التحكم الخاصة بكم، يُظهر عمود <strong>Lessons so far</strong> من تأخّر من الطلاب.</span>
+                        </p>
+                        <p class="text-gray-700 leading-relaxed mb-5">
+                            <span class="lang-en">Term 1 ends on <strong>Friday, December 11</strong>. Please aim to have this term's lessons finished with every class by then.</span>
+                            <span class="lang-ar">ينتهي الفصل الأول يوم <strong>الجمعة ١١ ديسمبر</strong>. يُرجى الحرص على إكمال دروس هذا الفصل مع كل صفوفكم قبل ذلك الموعد.</span>
+                        </p>
+                        <p class="text-gray-700 leading-relaxed mb-5">
+                            <span class="lang-en"><strong>The lesson games.</strong> Every Week 6 lesson, Grades 6–12, can also be played as a game: students explore a world with the arrow keys, and its characters hold the lesson's activities as puzzles. The questions and first-try scores are the lesson's own, so nothing changes in your dashboard. Add <span class="ltr">?game</span> to a Week 6 lesson link to open it in the game, and students can switch back to the page at any time.</span>
+                            <span class="lang-ar"><strong>ألعاب الدروس.</strong> يمكن أيضًا لعب كل درس من الأسبوع السادس للصفوف ٦–١٢ كلعبة: يستكشف الطلاب عالمًا بمفاتيح الأسهم، وتحمل شخصياته أنشطة الدرس على شكل ألغاز. الأسئلة ودرجات المحاولة الأولى هي نفسها أسئلة الدرس ودرجاته، فلا يتغيّر شيء في لوحة التحكم الخاصة بكم. أضيفوا <span class="ltr">?game</span> إلى رابط أي درس من الأسبوع السادس لفتحه في اللعبة، ويمكن للطلاب العودة إلى الصفحة في أي وقت.</span>
+                        </p>
+                        <div class="bg-cyan-50 border-s-4 border-cyan-500 rounded-xl p-5 mb-5">
+                            <h4 class="font-heading font-bold text-blue-950 mb-2">
+                                <span class="lang-en">Thank you: AI01 is marked Compliant</span>
+                                <span class="lang-ar">شكرًا لكم: البند AI01 مُصنَّف "ملتزم"</span>
+                            </h4>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                <span class="lang-en">AISA's compliance item for the AI curriculum, <strong>AI01</strong>, has been marked <strong>Compliant</strong>. That rests on the lessons you taught and the evidence you uploaded, from Elementary homerooms to Grade 12. Thank you.</span>
+                                <span class="lang-ar">صُنِّف بند الامتثال الخاص بمنهج الذكاء الاصطناعي في AISA، وهو <strong>AI01</strong>، بأنه <strong>ملتزم</strong>. ويعود ذلك إلى الدروس التي قدّمتموها والأدلة التي رفعتموها، من صفوف المرحلة الابتدائية حتى الصف الثاني عشر. شكرًا لكم.</span>
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+                            <a href="https://aisa-ai-lessons.pages.dev/dashboard" target="_blank" rel="noopener" data-track="digital-lion:dec1:ai-lessons-dashboard" class="inline-flex items-center justify-center bg-gradient-to-r from-blue-900 to-cyan-700 text-white px-6 py-2.5 rounded-full font-bold hover:from-blue-950 hover:to-cyan-800 transition-transform hover:scale-105">
+                                <span class="mr-2">📊</span>
+                                <span class="lang-en">Open your dashboard ↗</span>
+                                <span class="lang-ar">افتحوا لوحة التحكم ↗</span>
+                            </a>
+                            <a href="https://aisa-ai-lessons.pages.dev/" target="_blank" rel="noopener" data-track="digital-lion:dec1:ai-lessons" class="inline-flex items-center text-sm font-bold text-cyan-800 hover:text-cyan-900">
+                                <span class="mr-2">↗</span>
+                                <span class="lang-en">AI Lessons</span>
+                                <span class="lang-ar">دروس الذكاء الاصطناعي</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- InstrucTwin certificates -->
+            <section id="certificates" class="bg-white rounded-2xl shadow-lg border-t-8 border-cyan-600 card-hover p-7 md:p-9 mb-8">
+                <div class="flex flex-col md:flex-row md:items-start md:gap-6">
+                    <div class="mb-4 md:mb-0 md:shrink-0">
+                        <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-cyan-100 to-blue-100 flex items-center justify-center">
+                            <span class="text-3xl">🎓</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-cyan-700 mb-1">
+                            <span class="lang-en">For: Teachers who took ADEK's Level 1 course</span>
+                            <span class="lang-ar">لِمَن: المعلّمون الذين التحقوا بالمستوى الأول من ADEK</span>
+                        </p>
+                        <h3 class="text-2xl md:text-3xl font-heading font-bold text-blue-950 mb-3">
+                            <span class="lang-en">Your Level 1 certificate is ready</span>
+                            <span class="lang-ar">شهادة المستوى الأول جاهزة</span>
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            <span class="lang-en">ADEK has released the certificates for <strong>Level 1: ADEK Foundational AI Literacy for Educators</strong>. Sign in to InstrucTwin, click the <strong>Certificate</strong> button, fill in the short form, and download yours.</span>
+                            <span class="lang-ar">أصدرت دائرة التعليم والمعرفة (ADEK) شهادات <strong>المستوى الأول: الثقافة التأسيسية في الذكاء الاصطناعي للمعلّمين</strong>. سجّلوا الدخول إلى InstrucTwin، وانقروا على زر <strong>Certificate</strong>، واملأوا النموذج القصير، ثم نزّلوا شهادتكم.</span>
+                        </p>
+                        <p class="text-gray-700 leading-relaxed mb-5">
+                            <span class="lang-en">No Certificate button? You still have modules to finish. Complete them and the button will appear.</span>
+                            <span class="lang-ar">لا يظهر زر الشهادة؟ هذا يعني أن لديكم وحدات لم تكملوها بعد. أكملوها وسيظهر الزر.</span>
+                        </p>
+                        <a href="https://adek.instructwin.com" target="_blank" rel="noopener" data-track="digital-lion:dec1:instructwin" class="inline-flex items-center justify-center bg-gradient-to-r from-blue-900 to-cyan-700 text-white px-6 py-2.5 rounded-full font-bold hover:from-blue-950 hover:to-cyan-800 transition-transform hover:scale-105">
+                            <span class="mr-2">🎓</span>
+                            <span class="lang-en">Get your certificate ↗</span>
+                            <span class="lang-ar">احصلوا على شهادتكم ↗</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- New in our tools -->
+            <section id="tools" class="bg-white rounded-2xl shadow-lg border-t-8 border-amber-500 card-hover p-7 md:p-9 mb-8">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-amber-700 mb-1">
+                    <span class="lang-en">For: All teachers</span>
+                    <span class="lang-ar">لِمَن: جميع المعلّمين</span>
+                </p>
+                <h3 class="text-2xl md:text-3xl font-heading font-bold text-blue-950 mb-3">
+                    <span class="lang-en">New in our own tools</span>
+                    <span class="lang-ar">الجديد في أدواتنا</span>
+                </h3>
+                <p class="text-gray-700 leading-relaxed mb-5">
+                    <span class="lang-en">Every tool is still one click away on <a href="https://aisa-tools.pages.dev/" target="_blank" rel="noopener" data-track="digital-lion:dec1:aisa-tools" class="font-semibold text-cyan-800 underline">AISA Tools ↗</a>. Here's what has changed since the last issue.</span>
+                    <span class="lang-ar">ما زالت كل الأدوات على بُعد نقرة واحدة في <a href="https://aisa-tools.pages.dev/" target="_blank" rel="noopener" data-track="digital-lion:dec1:aisa-tools" class="font-semibold text-cyan-800 underline">AISA Tools ↗</a>. وإليكم ما تغيّر منذ العدد الماضي.</span>
+                </p>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <h4 class="font-heading font-bold text-blue-950 mb-1">
+                            <span class="mr-1.5">🛡️</span>
+                            <span class="lang-en">Data Anonymizer: now for text and Word documents too</span>
+                            <span class="lang-ar">أداة إخفاء الهوية: الآن للنصوص ومستندات Word أيضًا</span>
+                        </h4>
+                        <p class="text-sm text-gray-700 leading-relaxed mb-2">
+                            <span class="lang-en">It no longer stops at spreadsheets. Choose <strong>Text</strong> to paste a report, an email, notes or a student's writing: it finds the names and swaps each person for a code like <span class="ltr">PERSON-001</span>, so you can give the text to an AI tool. When the AI's answer comes back, the app puts the names back in, even from a <strong>Word document</strong>, with its formatting intact. One report per student? Drop them all in at once and download them as a single .zip, each file named after its student.</span>
+                            <span class="lang-ar">لم تعد تقتصر على جداول البيانات. اختاروا <strong>نص</strong> (Text) لتلصقوا تقريرًا أو رسالة بريد إلكتروني أو ملاحظات أو كتابة طالب: تعثر الأداة على الأسماء وتستبدل كل شخص برمز مثل <span class="ltr">PERSON-001</span>، فتستطيعون إعطاء النص لأداة ذكاء اصطناعي. وعندما تعود إجابة الذكاء الاصطناعي، تعيد الأداة الأسماء، حتى في <strong>مستند Word</strong>، مع الحفاظ على تنسيقه. لديكم تقرير لكل طالب؟ أضيفوها كلها دفعة واحدة ونزّلوها في ملف ‎.zip واحد، وكل ملف باسم طالبه.</span>
+                        </p>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            <span class="lang-en">The whole app is also in Arabic (the English | العربية switch at the top right). As before, nothing leaves your computer.</span>
+                            <span class="lang-ar">والأداة كلها متاحة بالعربية أيضًا (زر English | العربية أعلى اليمين). وكما في السابق، لا يغادر أي شيء جهازكم.</span>
+                        </p>
+                        <a href="https://aisa-ai-web.github.io/data-anonymizer/" target="_blank" rel="noopener" data-track="digital-lion:dec1:anonymizer-new" class="inline-flex items-center mt-3 text-sm font-bold text-cyan-800 hover:text-cyan-900">
+                            <span class="lang-en">Open the Data Anonymizer ↗</span>
+                            <span class="lang-ar">افتحوا أداة إخفاء الهوية ↗</span>
+                        </a>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <h4 class="font-heading font-bold text-blue-950 mb-1">
+                            <span class="mr-1.5">🧰</span>
+                            <span class="lang-en">New: the Teacher's Toolkit</span>
+                            <span class="lang-ar">جديد: حقيبة أدوات المعلم</span>
+                        </h4>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            <span class="lang-en">Practical teaching strategies, KG to Grade 12. Describe what's happening in your classroom in your own words and it suggests strategies, each with steps, ways to differentiate, a low-preparation version and examples in several subjects. You can also browse by area, or by Teach Like a Champion, Kagan and Visible Thinking. It's built on AISA's <em>Clear. Challenging. Active. Inclusive. Responsive.</em>, and the LLT keep it up to date. Sign in with your AISA account; the screens are in English and Arabic.</span>
+                            <span class="lang-ar">استراتيجيات تدريس عملية من الروضة حتى الصف الثاني عشر. صِفوا ما يحدث في صفّكم بكلماتكم، فتقترح عليكم استراتيجيات، لكل منها خطوات وطرق للتمايز ونسخة قليلة الإعداد وأمثلة في عدة مواد. ويمكنكم أيضًا التصفّح حسب المجال، أو حسب <bdi>Teach Like a Champion</bdi> و<bdi>Kagan</bdi> و<bdi>Visible Thinking</bdi>. وهي مبنية على إطار AISA <em>واضح. مُتحدٍّ. نشط. دامج. مستجيب.</em>، ويتولّى فريق القيادة التعليمية (LLT) تحديثها. سجّلوا الدخول بحسابكم في AISA؛ والشاشات بالعربية والإنجليزية.</span>
+                        </p>
+                        <a href="https://aisa-teacher-toolkit.pages.dev/" target="_blank" rel="noopener" data-track="digital-lion:dec1:toolkit" class="inline-flex items-center mt-3 text-sm font-bold text-cyan-800 hover:text-cyan-900">
+                            <span class="lang-en">Open the Teacher's Toolkit ↗</span>
+                            <span class="lang-ar">افتحوا حقيبة أدوات المعلم ↗</span>
+                        </a>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <h4 class="font-heading font-bold text-blue-950 mb-1">
+                            <span class="mr-1.5">🗓️</span>
+                            <span class="lang-en">Assessment Calendar: in Arabic, and easier to give feedback</span>
+                            <span class="lang-ar">تقويم التقييمات: بالعربية، وإبداء الملاحظات أسهل</span>
+                        </h4>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            <span class="lang-en">For teachers of Grades 6–12. The whole calendar now has an English | العربية switch, with a guide for teachers in Arabic. Periods match the bell schedule (P1–P7), and a class shared by two grades shows in both. Need help, found a problem or have an idea? There's a feedback form inside the calendar.</span>
+                            <span class="lang-ar">لمعلّمي الصفوف ٦–١٢. أصبح للتقويم كله زر English | العربية، مع دليل للمعلّمين بالعربية. وتطابق الحصص الآن الجدول الزمني للجرس (P1–P7)، ويظهر الصف المشترك بين مرحلتين في كلتيهما. تحتاجون إلى مساعدة، أو وجدتم مشكلة، أو لديكم فكرة؟ يوجد نموذج للملاحظات داخل التقويم.</span>
+                        </p>
+                        <a href="https://aisa-assessment-calendar.pages.dev/" target="_blank" rel="noopener" data-track="digital-lion:dec1:assessment-calendar" class="inline-flex items-center mt-3 text-sm font-bold text-cyan-800 hover:text-cyan-900">
+                            <span class="lang-en">Open the Assessment Calendar ↗</span>
+                            <span class="lang-ar">افتحوا تقويم التقييمات ↗</span>
+                        </a>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <h4 class="font-heading font-bold text-blue-950 mb-1">
+                            <span class="mr-1.5">🦁</span>
+                            <span class="lang-en">The Learning Hub: a new look</span>
+                            <span class="lang-ar">مركز التعلّم: مظهر جديد</span>
+                        </h4>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            <span class="lang-en">One menu across every page, and it's faster. The safeguarding training is now <strong>Child Protection, Safeguarding, and Drug Prevention</strong>, with a new chapter on drug prevention; if you finished it before, you're still covered. A module you finished offline now saves itself the next time you open the Hub. And the <strong>Request or report</strong> button at the bottom right of every page is the quickest way to reach me.</span>
+                            <span class="lang-ar">قائمة واحدة في كل الصفحات، وأداء أسرع. أصبح اسم تدريب الحماية <strong>حماية الطفل ورعايته والوقاية من المخدرات</strong>، مع فصل جديد عن الوقاية من المخدرات؛ وإن كنتم قد أكملتموه سابقًا فما زال إكمالكم محسوبًا. والوحدة التي تُنهونها دون اتصال تُحفظ تلقائيًا عند فتح المركز في المرة القادمة. وزر <strong>Request or report</strong> (طلب أو إبلاغ) أسفل يمين كل صفحة هو أسرع طريق للتواصل معي.</span>
+                        </p>
+                        <a href="../PD%20Modules/safeguarding-module.html" data-track="digital-lion:dec1:safeguarding" class="inline-flex items-center mt-3 text-sm font-bold text-cyan-800 hover:text-cyan-900">
+                            <span class="lang-en">The safeguarding training</span>
+                            <span class="lang-ar">تدريب الحماية</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Worth knowing -->
+            <section id="worth-knowing" class="bg-white rounded-2xl shadow-lg border-t-8 border-blue-900 card-hover p-7 md:p-9 mb-8">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-blue-800 mb-1">
+                    <span class="lang-en">For: Everyone</span>
+                    <span class="lang-ar">لِمَن: الجميع</span>
+                </p>
+                <h3 class="text-2xl md:text-3xl font-heading font-bold text-blue-950 mb-5">
+                    <span class="lang-en">Worth knowing</span>
+                    <span class="lang-ar">يستحق المعرفة</span>
+                </h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <h4 class="font-heading font-bold text-blue-950 mb-1">
+                            <span class="mr-1.5">💬</span>
+                            <span class="lang-en">"Can you explain it, and can you defend it?"</span>
+                            <span class="lang-ar">"هل تستطيع شرحه، وهل تستطيع الدفاع عنه؟"</span>
+                        </h4>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            <span class="lang-en">That was the Director's question for all of us in his note of Monday, November 23: when a correct answer can come from a tool, ask students to explain their thinking out loud. The <a href="../PD%20Modules/ai-and-assessment.html" data-track="digital-lion:dec1:ai-assessment" class="font-semibold text-cyan-800 underline">AI &amp; Assessment module</a> has practical ways to build that into your tasks.</span>
+                            <span class="lang-ar">كان هذا سؤال المدير لنا جميعًا في رسالته يوم الاثنين ٢٣ نوفمبر: عندما يمكن أن تأتي الإجابة الصحيحة من أداة، اطلبوا من الطلاب شرح تفكيرهم بصوت عالٍ. وتقدّم <a href="../PD%20Modules/ai-and-assessment.html" data-track="digital-lion:dec1:ai-assessment" class="font-semibold text-cyan-800 underline">وحدة الذكاء الاصطناعي والتقييم</a> طرقًا عملية لبناء ذلك في مهامكم.</span>
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <h4 class="font-heading font-bold text-blue-950 mb-1">
+                            <span class="mr-1.5">💡</span>
+                            <span class="lang-en">Tell me what you need</span>
+                            <span class="lang-ar">أخبروني بما تحتاجون إليه</span>
+                        </h4>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            <span class="lang-en">Feedback on a tool, an idea you'd like to try, or training you'd find useful? <a href="../request.html?type=idea" data-track="digital-lion:dec1:request" class="font-semibold text-cyan-800 underline">Send it through the Hub</a>. It shapes the AI support and PD we plan for Term 2.</span>
+                            <span class="lang-ar">لديكم ملاحظة على أداة، أو فكرة تودّون تجربتها، أو تدريب ترونه مفيدًا؟ <a href="../request.html?type=idea" data-track="digital-lion:dec1:request" class="font-semibold text-cyan-800 underline">أرسلوه عبر المركز</a>. فهو يوجّه دعم الذكاء الاصطناعي والتطوير المهني الذي نخطّط له للفصل الثاني.</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sign-off -->
+            <section class="bg-blue-950 text-cyan-50 rounded-2xl shadow-lg p-7 md:p-9 text-center">
+                <h3 class="text-2xl font-heading font-bold mb-3">
+                    <span class="lang-en">Questions?</span>
+                    <span class="lang-ar">أسئلة؟</span>
+                </h3>
+                <p class="text-cyan-100/90 mb-5">
+                    <span class="lang-en">Email me any time — especially if something above doesn't match what you're seeing.</span>
+                    <span class="lang-ar">راسلوني في أي وقت — خصوصًا إن كان شيء مما سبق لا يطابق ما ترونه.</span>
+                </p>
+                <a href="mailto:bbaki@aisa.sch.ae" class="inline-flex items-center justify-center bg-gradient-to-r from-amber-500 to-orange-500 text-white px-7 py-3 rounded-full font-bold hover:from-amber-600 hover:to-orange-600 transition-transform hover:scale-105 ltr">
+                    <span class="mr-2">✉️</span> bbaki@aisa.sch.ae
+                </a>
+                <p class="mt-6 text-sm font-semibold text-amber-300">
+                    <span class="lang-en">Brandon Baki &middot; Head of AI and Innovation</span>
+                    <span class="lang-ar">براندون باكي · رئيس قسم الذكاء الاصطناعي والابتكار</span>
+                </p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="bg-blue-950 text-cyan-100 mt-auto" data-dl-content>
+        <div class="h-1 bg-gradient-to-r from-blue-950 via-cyan-500 to-amber-400 w-full"></div>
+        <div class="container mx-auto px-6 py-8 text-center">
+            <div class="flex items-center justify-center gap-3 mb-3">
+                <img src="../assets/brand/aisa-seal-white.png" alt="AISA Logo" class="h-8 w-8 object-contain opacity-90" onerror="this.style.display='none'">
+                <span class="font-heading font-bold text-lg tracking-wide">
+                    <span class="lang-en">AISA Media Hub</span>
+                    <span class="lang-ar">مركز الإعلام في AISA</span>
+                </span>
+            </div>
+            <p class="text-xs text-cyan-200/80">
+                <span class="lang-en">American International School in Abu Dhabi &middot; Teaching &amp; Learning Department</span>
+                <span class="lang-ar">المدرسة الأمريكية الدولية في أبوظبي · قسم التعليم والتعلم</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Newsletter tools: release, then email. Shown to the newsletter
+         senders only. Hiding it is a courtesy, not a control: releasing
+         needs an admin (post_notification) and emailing needs a newsletter
+         sender (send_newsletter), and the backend checks both itself,
+         because the Hub's sign-in gate is client-side and this repo is
+         public. -->
+    <div id="nl-send" hidden>
+        <div class="nl-inner">
+            <span class="nl-kicker">Newsletter tools</span>
+            <span id="nl-state">Checking…</span>
+            <span id="nl-count" style="font-size:.82rem;opacity:.85;"></span>
+            <span style="flex:1"></span>
+            <button type="button" class="nl-release" id="nl-release" disabled>Release to all staff</button>
+            <button type="button" class="nl-undo" id="nl-undo" hidden>Undo release</button>
+            <button type="button" class="nl-test" id="nl-test">Send me a test</button>
+            <button type="button" class="nl-go" id="nl-go" disabled title="Release it first, so the link works for everyone">Email all staff</button>
+            <p class="nl-msg" id="nl-msg"></p>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var ISSUE_KEY = 'dec1';
+
+        /* What the email says, in English and Arabic: the backend lays the
+           two out side by side in the AISA design (31_email.gs). Kept here
+           rather than scraped from the page so the trailer can be shorter
+           and blunter than the issue itself. Each English line needs its
+           Arabic line in the same place. The Arabic uses Western digits, as
+           Brandon's other bilingual emails do. */
+        var ISSUE    = 'Issue No. 7 · December 1';
+        var HEADLINE = "Your say on Flint, Gemini's new models, and Lightspeed on the way";
+        var INTRO    = "A month since the last issue: the Flint trial is ending and I need your view, Gemini has new models, and Lightspeed is coming to student devices.";
+        var ITEMS    = [
+            'Flint: tell me what you think in a 3-minute anonymous survey by Monday, December 7. The trial ends Friday, December 11.',
+            'Gemini has new models: Hydrogen for everyday jobs, Neon for deeper work. Switch in the model menu.',
+            'Lightspeed is coming to student devices, starting with a Grade 5 and Grade 9 pilot. Here is what families have been told.',
+            'AI Lessons: students now see which lessons they still need to finish. Please finish this term\'s lessons by Friday, December 11.',
+            'ADEK Level 1 certificates are ready to download on InstrucTwin.',
+            "New in our tools: the Data Anonymizer now handles text and Word documents, the new Teacher's Toolkit, and the Assessment Calendar in Arabic."
+        ];
+        var AR = {
+            issue:     'ديجيتال لايون · العدد السابع · 1 ديسمبر',
+            headline:  'رأيكم في Flint، ونماذج Gemini الجديدة، وLightspeed في الطريق',
+            intro:     'مرّ شهر على العدد الماضي: تقترب تجربة Flint من نهايتها وأحتاج إلى رأيكم، ولدى Gemini نماذج جديدة، وLightspeed قادم إلى أجهزة الطلاب.',
+            items: [
+                'Flint: شاركوني رأيكم في استبيان مجهول الهوية مدته 3 دقائق قبل الاثنين 7 ديسمبر. تنتهي التجربة يوم الجمعة 11 ديسمبر.',
+                'لدى Gemini نماذج جديدة: Hydrogen للمهام اليومية، وNeon للعمل الأعمق. بدّلوا بينها من قائمة النماذج.',
+                'Lightspeed قادم إلى أجهزة الطلاب، بدءًا بتجربة مع الصف الخامس والصف التاسع. إليكم ما أُبلغت به الأسر.',
+                'دروس الذكاء الاصطناعي: يرى الطلاب الآن الدروس التي عليهم إكمالها. يُرجى إكمال دروس هذا الفصل قبل الجمعة 11 ديسمبر.',
+                'شهادات المستوى الأول من ADEK جاهزة للتنزيل على منصة InstrucTwin.',
+                'الجديد في أدواتنا: أداة إخفاء الهوية تعالج الآن النصوص ومستندات Word، وحقيبة أدوات المعلم الجديدة، وتقويم التقييمات بالعربية.'
+            ],
+            linkLabel: 'اقرأوا النشرة',
+            signoff:   'Brandon\nرئيس قسم الذكاء الاصطناعي والابتكار'
+        };
+        var SUBJECT  = 'The Digital Lion, Issue No. 7: ' + HEADLINE + ' | نشرة ديجيتال لايون، العدد السابع';
+        var SIGNOFF  = 'Brandon\nHead of AI & Innovation';
+
+        /* What the bell says on release. The link to this page is what
+           marks the issue as released (issue-release.js), so it must stay
+           in the body. */
+        var BELL_TITLE = 'New: The Digital Lion, Issue No. 7';
+        function bellBody() {
+            return "Your say on Flint before the trial ends, Gemini's new models, and what families have been told about Lightspeed.\n\n"
+                 + 'صدر العدد السابع من نشرة ديجيتال لايون.\n\n'
+                 + '[Read Issue No. 7 · اقرأوا العدد السابع](' + issueUrl() + ')';
+        }
+
+        // The issue's own address, so neither the email nor the bell needs a hardcoded host.
+        function issueUrl() { return location.origin + location.pathname; }
+
+        var html    = document.documentElement;
+        var gate    = document.getElementById('dl-gate');
+        var preview = document.getElementById('dl-preview');
+        var bar     = document.getElementById('nl-send');
+        var msg     = document.getElementById('nl-msg');
+        var state   = document.getElementById('nl-state');
+        var go      = document.getElementById('nl-go');
+        var test    = document.getElementById('nl-test');
+        var rel     = document.getElementById('nl-release');
+        var undo    = document.getElementById('nl-undo');
+        var cnt     = document.getElementById('nl-count');
+        var released = false;
+        /* The real send waits for a test from this page: null until one has
+           gone through, then 'bilingual', or 'english' when the backend has
+           not been redeployed and ignored the Arabic. */
+        var tested = null;
+
+        function say(t, tone) {
+            msg.textContent = t || '';
+            msg.style.color = tone === 'bad' ? '#FFB4B4' : (tone === 'good' ? '#BDF5C8' : '#E9E4F7');
+        }
+
+        function setReleased(on) {
+            released = on;
+            state.textContent = on ? 'Released ✓ It is in every member of staff’s notification bell.'
+                                   : 'Not released. Only the newsletter senders can see this issue.';
+            rel.hidden = on;
+            rel.disabled = false;
+            undo.hidden = !on;
+            lockEmail(false);
+            preview.style.display = on ? 'none' : '';
+        }
+
+        function lockEmail(isBusy) {
+            go.disabled = isBusy || !released || !tested;
+            go.title = !released ? 'Release it first, so the link works for everyone'
+                     : !tested   ? 'Send yourself a test first'
+                     : '';
+        }
+
+        function busy(on) {
+            lockEmail(on);
+            test.disabled = on; rel.disabled = on; undo.disabled = on;
+        }
+
+        /* ---------- Who sees the issue ---------- */
+
+        function decide() {
+            gate.setAttribute('data-show', 'checking');
+            html.classList.add('dl-pending');
+            html.classList.remove('dl-closed');
+            window.aisaIssueRelease.check(ISSUE_KEY).then(function (s) {
+                if (s.sender) {
+                    html.classList.remove('dl-pending');
+                    showTools(s);
+                    return;
+                }
+                if (s.released) {
+                    html.classList.remove('dl-pending');
+                    return;
+                }
+                html.classList.remove('dl-pending');
+                html.classList.add('dl-closed');
+                gate.setAttribute('data-show', s.ok ? 'notyet' : 'error');
+            });
+        }
+
+        document.getElementById('dl-retry').addEventListener('click', decide);
+
+        /* ---------- The senders' bar ---------- */
+
+        function showTools(s) {
+            bar.hidden = false;
+            document.body.style.paddingBottom = '7rem';
+            if (!s.ok) {
+                state.textContent = 'Could not read the notification bell, so the release state is unknown.';
+                rel.disabled = false;
+                preview.style.display = s.released ? 'none' : '';
+                say('Reload the page to check again before releasing. (' + (s.error || 'unknown error') + ')', 'bad');
+            } else {
+                setReleased(s.released);
+            }
+            window.aisaAuth.newsletterStatus().then(function (r) {
+                if (!r || !r.may_send) {
+                    cnt.textContent = '';
+                    test.disabled = true; go.hidden = true;
+                    say('This account is not on the newsletter sender list, so it cannot email the issue. '
+                        + 'Releasing it still works if the account is an admin.', 'bad');
+                    return;
+                }
+                cnt.textContent = '· ' + (r.recipients || 0) + ' staff on the email list';
+                if (r.mail_authorized === false) {
+                    say('Email is not switched on yet: run authorizeMail() once from the Apps '
+                        + 'Script editor, as the account that owns the script. Nothing will send '
+                        + 'until you do. Releasing does not need it.', 'bad');
+                } else if (r.quota_left != null && r.quota_left < (r.recipients || 0)) {
+                    say('Heads up: ' + r.quota_left + ' emails left in today’s quota, '
+                        + (r.recipients || 0) + ' recipients. Anything over will report as skipped.', 'bad');
+                }
+            }).catch(function (e) {
+                cnt.textContent = '';
+                say('Could not check the email settings (' + ((e && e.message) || e) + '). '
+                    + 'Releasing still works.', 'bad');
+            });
+        }
+
+        function explainRelease(code) {
+            if (code === 'not_admin') {
+                return 'Releasing posts a bell notification, and only accounts on the admins tab of the '
+                     + 'Hub spreadsheet can do that. Sign in as an admin, or add this account to admins.';
+            }
+            return 'Not released: ' + code + '. Nothing was posted; try again.';
+        }
+
+        rel.addEventListener('click', function () {
+            if (!window.confirm('Release Issue No. 7 to all staff?\n\n'
+                + 'This posts it to every member of staff’s notification bell, and it appears on the '
+                + 'Media Hub and the home page within about a minute and a half. '
+                + 'You can email it afterwards, and Undo release takes it back.')) return;
+            busy(true);
+            say('Releasing…');
+            window.aisaIssueRelease.release(ISSUE_KEY, { title: BELL_TITLE, body: bellBody() }).then(function () {
+                busy(false);
+                setReleased(true);
+                say('Released. Staff will see it in their bell, on the Media Hub and on the home page. '
+                    + 'Send yourself a test email: Email all staff unlocks once one has gone through.', 'good');
+            }, function (e) {
+                busy(false);
+                setReleased(false);
+                say(explainRelease((e && e.message) || String(e)), 'bad');
+            });
+        });
+
+        undo.addEventListener('click', function () {
+            if (!window.confirm('Take Issue No. 7 back?\n\nThis deletes its bell notification, and the '
+                + 'page, the Media Hub card and the home-page card go back to Issue No. 6 for everyone '
+                + 'but the newsletter senders. Emails already sent cannot be recalled.')) return;
+            busy(true);
+            say('Taking it back…');
+            window.aisaIssueRelease.unrelease(ISSUE_KEY).then(function (n) {
+                busy(false);
+                setReleased(false);
+                say(n ? 'Taken back. The bell notification is deleted.'
+                      : 'There was no release notification to delete.', 'good');
+            }, function (e) {
+                busy(false);
+                say('Could not take it back: ' + ((e && e.message) || e)
+                    + '. Delete the notification from Send Notifications instead.', 'bad');
+            });
+        });
+
+        /* ---------- Email ---------- */
+
+        /* Say what actually went wrong and what to do about it. The one that
+           bites first is mail authorisation: a web app never shows the
+           person clicking the button an auth prompt, so the script owner has
+           to grant it once from the editor. */
+        function explain(r) {
+            var e = (r && r.error) || 'unknown error';
+            if (e === 'mail_not_authorized') {
+                return 'The Apps Script project has not been given permission to send email. '
+                     + 'Open the Apps Script editor and run authorizeMail() once, as the account '
+                     + 'that owns the script, then try again.';
+            }
+            if (e === 'unknown_action') {
+                return 'The Apps Script backend has not been redeployed yet — '
+                     + 'Deploy → Manage deployments → New version.';
+            }
+            if (e === 'not_newsletter_sender') {
+                return 'Your account is not on the newsletter sender list.';
+            }
+            if (e === 'no_recipients') {
+                return 'No recipients found — the roster and sessions tabs are both empty of '
+                     + '@aisa.sch.ae addresses.';
+            }
+            return 'Not sent: ' + e + (r && r.message ? ' (' + r.message + ')' : '');
+        }
+
+        function send(opts) {
+            busy(true);
+            say(opts.testOnly ? 'Sending you a test…' : 'Sending…');
+            window.aisaAuth.sendNewsletter({
+                url: issueUrl(), subject: SUBJECT,
+                issue: 'The Digital Lion · ' + ISSUE, headline: HEADLINE, intro: INTRO, items: ITEMS,
+                linkLabel: 'Read the newsletter', signoff: SIGNOFF, ar: AR,
+                // The white AISA seal for the purple header, on this site.
+                logoUrl: new URL('../assets/brand/aisa-seal-white.png', location.href).href,
+                testOnly: !!opts.testOnly, confirm: !opts.testOnly
+            }).then(function (r) {
+                if (r && r.ok !== false && !r.error && r.test_only) tested = r.bilingual ? 'bilingual' : 'english';
+                busy(false);
+                if (!r || r.ok === false || r.error) {
+                    say(explain(r), 'bad');
+                    return;
+                }
+                var bits = [r.sent + ' sent'];
+                if (r.failed)  bits.push(r.failed + ' failed');
+                if (r.skipped) bits.push(r.skipped + ' skipped'
+                    + (r.reason === 'daily_quota_exhausted'
+                        ? ' — today’s Gmail quota is used up, try again tomorrow'
+                        : ' — hit the 6-minute limit, click again to send the rest'));
+                if (!r.bilingual) {
+                    say((r.test_only ? 'Test: ' : 'Done: ') + bits.join(', ') + ', but in the old English-only '
+                        + 'design: the Apps Script backend has not been redeployed with the bilingual email yet. '
+                        + 'Run node auth/apps-script/deploy.mjs, then send another test.', 'bad');
+                    return;
+                }
+                say((r.test_only ? 'Test: ' : 'Done: ') + bits.join(', ') + ', bilingual.',
+                    (r.failed || r.skipped) ? 'bad' : 'good');
+            }).catch(function (e) {
+                busy(false);
+                say(explain({ error: (e && e.message) || String(e), message: e && e.serverMessage }), 'bad');
+            });
+        }
+
+        test.addEventListener('click', function () { send({ testOnly: true }); });
+        go.addEventListener('click', function () {
+            if (!released || !tested) return;
+            var english = tested === 'english'
+                ? '\n\nYour test came back in the old English-only design, because the backend has not been '
+                  + 'redeployed. This send will look the same.'
+                : '';
+            if (!window.confirm('Email this issue to all AISA staff?\n\nThis sends a real email to '
+                + 'everyone on the roster.' + english)) return;
+            send({ testOnly: false });
+        });
+
+        if (window.aisaIssueRelease) {
+            decide();
+        } else {
+            gate.setAttribute('data-show', 'error');
+        }
+    })();
+    </script>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = 'aisa-newsletter-lang';
+            const html = document.documentElement;
+            // The toggle itself lives in the Hub topbar (menu.js); this just
+            // applies the saved choice immediately, before menu.js arrives.
+
+            function applyLang(lang) {
+                const next = lang === 'ar' ? 'ar' : 'en';
+                html.setAttribute('lang', next);
+                html.setAttribute('dir', next === 'ar' ? 'rtl' : 'ltr');
+                try { localStorage.setItem(STORAGE_KEY, next); } catch (e) { /* ignore */ }
+            }
+
+            let saved = 'en';
+            try { saved = localStorage.getItem(STORAGE_KEY) || 'en'; } catch (e) { /* ignore */ }
+            applyLang(saved);
+
+        })();
+    </script>
+
+</body>
+</html>

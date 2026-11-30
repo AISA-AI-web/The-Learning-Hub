@@ -40,10 +40,13 @@ for an AISA teacher, this week?*
 | 3 | Mon 18 May 2026 | Class visits this week: here's the plan | Teaching staff | Class visits *(single theme)* |
 | 4 | Wed 17 Jun 2026 | Year-end roundup: what's new on the Hub, in Workspace, and from ADEK | All staff | The Hub now signs you in |
 | 5 | Fri 18 Sep 2026 | What's happening with AI at AISA | All teaching staff | AI Literacy rollout *(single theme, every item labelled "For:")* |
+| 6 | Fri 30 Oct 2026 | New tools, and one place to find them | All teaching staff | MagicSchool ended, Flint open to every teacher *(released with the bell, emailed bilingual)* |
 
-**Next issue: No. 6.** No issue has gone out since 18 September. The
-harvester should check `Media Hub/media.html`, or the highest `Issue No.` in
-`Media Hub/*.html`, in case one has gone out since this file was written.
+**Next issue: No. 7.** It is drafted as `Media Hub/dec1.html` (Tue 1 Dec), held
+until Brandon presses Release; once its bell notification exists it is out, and
+the issue after it is No. 8. The harvester should check `Media Hub/media.html`,
+or the highest `Issue No.` in `Media Hub/*.html`, in case one has gone out since
+this file was written.
 
 ### What each issue carried
 
@@ -73,6 +76,12 @@ harvester should check `Media Hub/media.html`, or the highest `Issue No.` in
   you'll teach it · AI Growth Test · Level 1 due 30 Sept for new staff ·
   Level 1 certificates · secondary personal goal form · keep student
   details out of AI tools.
+- **No. 6:** an at-a-glance table · MagicSchool ended, Flint open to every
+  teacher (Master Guide, add your own students) · AISA Tools, one front door ·
+  the Activity Hub · the Data Anonymizer · the MAP Dashboard · AI Lessons' new
+  address and home-language lessons · the Assessment Calendar · PD Day
+  material (thanks to Amira and Quitney) · Sustainability reminder ·
+  NotebookLM ⇄ Drive sync · six smaller upgrades.
 
 ---
 
@@ -293,27 +302,32 @@ expect it. The harvester re-checks each one on every run.
 | No. 5 | AI Growth Test: AISA's dates and who proctors Grades 6–12 | ADEK's window closed Sun 4 Oct. AISA dates never appeared in an issue | ADEK extends the window, a second window opens, or results arrive |
 | No. 5 | Level 1 certificates: ADEK resetting sections people rushed through | Unknown | ADEK issues certificates. **Never name the teachers affected** |
 | No. 5 | Level 1 deadline of Wed 30 Sep for new staff | Passed | ADEK extends it or chases |
-| Backlog | **NotebookLM ⇄ Google Drive auto-sync**: files in NotebookLM now sync from Drive, so no re-uploading after edits | Held back from No. 5 because it didn't fit the theme. Brandon wants it in | **Now.** A ready-made Tier 2 item for No. 6. Link Drive and the NotebookLM module |
+| No. 6 | **Flint pilot** "until the end of this term"; "your feedback decides whether we keep it" | Survey link in No. 7 (closes Mon 7 Dec; trial ends Fri 11 Dec) | The decision is made |
+| No. 6 | Anti-Bullying module | Still preview (three reviewers) | It is released |
 
 ---
 
-## 8. Shipped on the Hub since Issue No. 5
+## 8. Shipped on the Hub since Issue No. 6
 
-All of these come from the repo's commits. They are candidates for
-No. 6, with a verdict on each.
+All of these come from the repos' commits since 30 Oct. Draft No. 7
+(`dec1.html`) covers the ones marked **In No. 7**; when it is released, clear
+those rows.
 
 | Date | What | Verdict |
 |---|---|---|
-| Sun 20 Sep | **AI Literacy Hub:** one front door for everything AI Literacy, on the home page where the Wired Wednesdays card used to be | Tier 2. Possibly already known to the cohort from the session, but never in an issue |
-| Mon 21 Sep | Readiness module gained a face-to-face segment and activities | Tier 3, for the cohort only |
-| Mon 21 Sep | InstrucTwin address confirmed as `adek.instructwin.com` | **Hold.** Grades are still not confirmed visible (see the dead-end rule) |
-| Tue 22 Sep | PDFs of the guide and training for ADEK evidence folders | Leave out (compliance artefact) |
-| Wed 23 Sep | Hub data loading made faster | Plumbing. At most one *smaller upgrades* line |
-| Sat 26 Sep | Logo sharpened | Leave out |
-| **Wed 7 Oct** | **Sustainability at AISA released: required for all staff**, about 30 minutes, certificate 0.5 h. Requested and resourced by **Ms Nastassia van Jaarsveldt, Chair of the Sustainability Committee**, so credit her | **Tier 1.** Note the module page has its own launch-email button. Check sent mail for a Sustainability launch email. If it went out, the newsletter *reminds* and doesn't *announce* |
-| Wed 7 Oct | Anti-Bullying Policy module, built from material supplied by Joel Hunter | **Hold. Preview only (three reviewers).** Not released, so do not announce it. When it is released, credit Joel Hunter |
-| Mon 19 Oct | **PD Day material, October 2026:** a new Hub page (`PD Day/october-2026.html`) with the slides from three sessions: *Choose your own AI adventure* (Brandon, with the PD Arcade game and its seven station guides), and two workshops by **Amira El Turabi**, *Getting the Room to Think (Aloud!)* on oracy and *Small Changes, Big Reach* on proactive differentiation, so credit her. Also **Quitney Price**'s *Data to Action* (data literacy), with her slides and a formative assessment tracker teachers can copy to their own Drive; credit her too. Each has the meeting-log name. On the home page, in the menu and in search; more sessions are being added | Tier 2, as the follow-up to the PD days: "the material stays online". Brandon's deck also announced that MagicSchool is not being renewed (access ended Tue 20 Oct) |
-| Thu 29 Oct | **Flint Master Guide**, for the Flint pilot (`Tools and Resources/flint-guide.html`): what Flint is, a tour, the most-used teacher tools with copy-ready prompts, how to build a student chatbot activity, sharing and results, classes, the Library, and what student data may go into Flint. On Tools & Resources (*AI Teaching Assistants*) and in search | **Tier 1** (a change to how staff work): the pilot is open to all teachers (Brandon, 29 Oct). Student rostering was still in progress that day, so check it has finished before the issue tells teachers to share activities with their classes. Link the guide, not just Flint |
+| Tue 3 Nov – Wed 4 Nov | The Hub moved to its new server (faster); Hub Analytics for admins | **In No. 7**, as one line ("faster") |
+| Thu 5 Nov | Readiness module says whether it is required for you; unsent completions retry by themselves | **In No. 7** (the retry, one line) |
+| Fri 6 Nov – Mon 9 Nov | Safeguarding training gained a drug prevention chapter, renamed *Child Protection, Safeguarding, and Drug Prevention*; earlier completers covered | **In No. 7** |
+| Mon 9 Nov | **Request or report** button on every page | **In No. 7** |
+| Tue 10 Nov | Flint Class Setup guide | **In No. 7** (in the Flint item) |
+| Wed 11 Nov | The Hub redesigned on one design system | **In No. 7**, as one line |
+| Mon 9 Nov (AI-Lessons) | **Lesson games**: every Week 6 lesson, Grades 6–12, playable as a game (`?game`) | **In No. 7** (AI Lessons item) |
+| Wed 11 Nov (AI-Lessons) | **Teacher's Toolkit** (`aisa-teacher-toolkit.pages.dev`), Arabic screens since 16 Nov | **In No. 7** |
+| Mon 2 Nov – Wed 11 Nov (AI-Lessons) | Assessment Calendar in Arabic, feedback form, bell-schedule periods | **In No. 7** |
+| Mon 9 Nov – Mon 30 Nov (data-anonymizer) | Data Anonymizer: anonymize text; re-identify Word documents and many files at once | **In No. 7** |
+| Mon 16 Nov (AI-Lessons) | Lion Tracks, the assessment tracker | Leave out: assessment leads and SLT only, no teachers yet |
+| Tue 17 Nov (AI-Lessons) | Tidy Up | Leave out: an Elementary pilot; the K–5 principals announce it |
+| Tue 10 Nov – Wed 25 Nov (grade-8-science-lab) | G8 Science Lab with Nastassia | Hold: ask her before featuring it |
 
 ---
 
